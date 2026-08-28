@@ -5,12 +5,18 @@
     xsi:schemaLocation="https://getpsalm.org/schema/config vendor/vimeo/psalm/config.xsd"
     cacheDirectory=".psalm/cache"
     errorLevel="1"
+    findUnusedCode="false"
     resolveFromConfigFile="true"
 >
     <projectFiles>
         <directory name="src" />
+        <directory name="tests" />
         <ignoreFiles>
             <directory name="vendor" />
         </ignoreFiles>
     </projectFiles>
+    <issueHandlers>
+        <!-- PHP's #[Override] attribute is unavailable on the supported PHP 8.2 platform. -->
+        <MissingOverrideAttribute errorLevel="suppress" />
+    </issueHandlers>
 </psalm>
