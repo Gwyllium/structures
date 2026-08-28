@@ -1,0 +1,31 @@
+{
+    "name": "gwyllium/structures",
+    "description": "Reusable data structures for PHP",
+    "license": "MIT",
+    "type": "library",
+    "require": {
+        "php": "^8.2"
+    },
+    "require-dev": {
+        "vimeo/psalm": "^6.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Gwyllium\\Structures\\": "src/"
+        }
+    },
+    "scripts": {
+        "analyse": "psalm",
+        "check": [
+            "composer validate --no-check-publish",
+            "@analyse"
+        ]
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.27"
+        },
+        "sort-packages": true
+    },
+    "prefer-stable": true
+}
